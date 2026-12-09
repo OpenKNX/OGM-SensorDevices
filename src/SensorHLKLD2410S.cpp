@@ -5,6 +5,49 @@
         #include <OpenKNX.h>
         #include <Wire.h>
 
+        // Implementation constants - moved from header to avoid #define collisions with SensorHLKLD2420
+        #define HEADER_FOOTER_SIZE 4
+
+        #define CMD_OPEN_COMMAND_MODE 0xFF
+        #define CMD_CLOSE_COMMAND_MODE 0xFE
+        #define CMD_READ_VERSION 0x00
+        //#define CMD_REBOOT_MODULE 0x68
+        #define CMD_READ_GENERAL_CONFIG 0x71
+        #define CMD_WRITE_GENERAL_CONFIG 0x70
+        #define CMD_READ_TRIGGER_CONFIG 0x73
+        #define CMD_WRITE_TRIGGER_CONFIG 0x72
+        #define CMD_READ_HOLD_CONFIG 0x77
+        #define CMD_WRITE_HOLD_CONFIG 0x76
+        #define CMD_AUTO_THRESHOLD 0x09
+        #define CMD_DATA_MODE 0x7A
+
+        #define OFFSET_PARAM_RANGE_GATE_MIN 0x0A
+        #define OFFSET_PARAM_RANGE_GATE_MAX 0x05
+        #define OFFSET_PARAM_DELAY_TIME 0x06
+        #define OFFSET_PARAM_STATUS_REPORT_FREQUENCY 0x02
+        #define OFFSET_PARAM_DISTANCE_REPORT_FREQUENCY 0x0C
+        #define OFFSET_PARAM_RESPONSE_SPEED 0x0B
+
+        // these will be deducted from trigger offset based on sensitivity percentage
+        // lower offsets = higher sensitivity
+        #define SENSITIVITY_TRIGGER_RANGE 8
+        #define SENSITIVITY_DEFAULT 5 // in case user setting invalid
+
+        #define START_INIT 0
+        #define START_SENSOR_ACTIVE 1
+        #define START_VERSION_RECEIVED 2
+        #define START_READ_GENEAL_DONE 3
+        #define START_READ_TRIGGER_DONE 4
+        #define START_READ_HOLD_DONE 5
+        #define START_CALIBRATING 6
+        #define START_FINISHED 255
+
+        #define BUFFER_LENGTH mBufferIndex
+
+        #define HLKLD2410S_FLASH_VERSION 2
+        #define HLKLD2410S_FLASH_MAGIC_WORD 2274541779
+        #define HLKLD2410S_FLASH_SIZE 38
+
 SensorHLKLD2410S::SensorHLKLD2410S(uint16_t iMeasureTypes, TwoWire *iWire)
     : SensorHLKLD2410S(iMeasureTypes, &Wire, 0) {};
 

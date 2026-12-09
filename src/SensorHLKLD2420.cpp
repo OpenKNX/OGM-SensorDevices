@@ -5,6 +5,41 @@
         #include <OpenKNX.h>
         #include <Wire.h>
 
+        // Implementation constants - moved from header to avoid #define collisions with SensorHLKLD2410S
+        #define HEADER_FOOTER_SIZE 4
+
+        #define CMD_OPEN_COMMAND_MODE 0xFF
+        #define CMD_CLOSE_COMMAND_MODE 0xFE
+        #define CMD_READ_VERSION 0x00
+        #define CMD_REBOOT_MODULE 0x68
+        #define CMD_READ_MODULE_CONFIG 0x08
+        #define CMD_WRITE_MODULE_CONFIG 0x07
+        #define CMD_RAW_DATA_MODE 0x12
+
+        #define OFFSET_PARAM_RANGE_GATE_MIN 0x00
+        #define OFFSET_PARAM_RANGE_GATE_MAX 0x01
+        #define OFFSET_PARAM_DELAY_TIME 0x04
+        #define OFFSET_PARAM_TRIGGERS 0x10
+        #define OFFSET_PARAM_HOLDS 0x20
+
+        #define CALIBRATION_VALUE_COUNT 100
+        #define CALIBRATION_TRIGGER_OFFSET_DB 10
+
+        // these will be deducted from trigger offset based on sensitivity percentage
+        // lower offsets = higher sensitivity
+        #define SENSITIVITY_TRIGGER_RANGE 8
+        #define SENSITIVITY_DEFAULT 5 // in case user setting invalid
+
+        #define START_INIT 0
+        #define START_SENSOR_ACTIVE 1
+        #define START_VERSION_RECEIVED 2
+        #define START_READ1_DONE 3
+        #define START_READ2_DONE 4
+        #define START_CALIBRATING 5
+        #define START_FINISHED 255
+
+        #define BUFFER_LENGTH mBufferIndex
+
 SensorHLKLD2420::SensorHLKLD2420(uint16_t iMeasureTypes, TwoWire *iWire)
     : SensorHLKLD2420(iMeasureTypes, &Wire, 0) {};
 

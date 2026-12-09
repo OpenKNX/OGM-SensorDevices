@@ -4,52 +4,12 @@
         #include "Sensor.h"
         #include <string>
 
-        #define HEADER_FOOTER_SIZE 4
-
-        #define CMD_OPEN_COMMAND_MODE 0xFF
-        #define CMD_CLOSE_COMMAND_MODE 0xFE
-        #define CMD_READ_VERSION 0x00
-        //#define CMD_REBOOT_MODULE 0x68
-        #define CMD_READ_GENERAL_CONFIG 0x71
-        #define CMD_WRITE_GENERAL_CONFIG 0x70
-        #define CMD_READ_TRIGGER_CONFIG 0x73
-        #define CMD_WRITE_TRIGGER_CONFIG 0x72
-        #define CMD_READ_HOLD_CONFIG 0x77
-        #define CMD_WRITE_HOLD_CONFIG 0x76
-        #define CMD_AUTO_THRESHOLD 0x09
-        #define CMD_DATA_MODE 0x7A
-
-        #define OFFSET_PARAM_RANGE_GATE_MIN 0x0A
-        #define OFFSET_PARAM_RANGE_GATE_MAX 0x05
-        #define OFFSET_PARAM_DELAY_TIME 0x06
-        #define OFFSET_PARAM_STATUS_REPORT_FREQUENCY 0x02
-        #define OFFSET_PARAM_DISTANCE_REPORT_FREQUENCY 0x0C
-        #define OFFSET_PARAM_RESPONSE_SPEED 0x0B
-
+        // Array-size constants used in class member declarations (must stay in header)
         #define PARAM_OPEN_COMMAND_MODE_LENGTH 2
         #define PARAM_READ_GENERAL_CONFIG_LENGTH 12
         #define PARAM_READ_TRIGGER_HOLD_LENGTH 32
         #define PARAM_DATA_MODE_LENGTH 6
-
-        // these will be deducted from trigger offset based on sensitivity percentage
-        // lower offsets = higher sensitivity
-        #define SENSITIVITY_TRIGGER_RANGE 8
-        #define SENSITIVITY_DEFAULT 5 // in case user setting invalid
-
-        #define START_INIT 0
-        #define START_SENSOR_ACTIVE 1
-        #define START_VERSION_RECEIVED 2
-        #define START_READ_GENEAL_DONE 3
-        #define START_READ_TRIGGER_DONE 4
-        #define START_READ_HOLD_DONE 5
-        #define START_CALIBRATING 6
-        #define START_FINISHED 255
-
-        #define BUFFER_LENGTH mBufferIndex
-
-        #define HLKLD2410S_FLASH_VERSION 2
-        #define HLKLD2410S_FLASH_MAGIC_WORD 2274541779
-        #define HLKLD2410S_FLASH_SIZE 38
+        // All other implementation constants are defined in SensorHLKLD2410S.cpp
 
 class SensorHLKLD2410S : public Sensor
 {

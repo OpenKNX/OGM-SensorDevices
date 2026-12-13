@@ -10,3 +10,7 @@ Currently used by
 * [OpenKNX - SensorModule](https://github.com/OpenKNX/OAM-SensorModule)
 
 Any further documentation can be found there.
+
+For SCD40/SCD41 sensors, the configured temperature adjustment is applied in
+software to the sensor's temperature output. Relative humidity is adjusted
+accordingly; the sensor's stored temperature offset is not modified.

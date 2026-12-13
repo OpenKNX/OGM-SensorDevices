@@ -1,6 +1,7 @@
 // #include "IncludeManager.h"
 #ifdef SENSORMODULE
     #include "SensorSCD40.h"
+    #include "TemperatureCompensation.h"
     #include "knx.h"
     #include <Wire.h>
 
@@ -84,10 +85,12 @@ float SensorSCD40::measureValue(MeasureType iMeasureType)
     switch (iMeasureType)
     {
         case Temperature:
-            return (float)mTemp;
+            return mTemp == NO_NUM ? NO_NUM : TemperatureCompensation::temperature(mTemp, pTempOffset);
             break;
         case Humidity:
-            return (float)mHum;
+            if (mHum == NO_NUM || mTemp == NO_NUM)
+                return mHum;
+            return TemperatureCompensation::humidity(mTemp, mHum, pTempOffset);
             break;
         case Co2:
             return (float)mCo2;
@@ -186,14 +189,6 @@ uint8_t SensorSCD40::calibrate(uint8_t iStep)
         logDebugP("SCD4%u connected, serial number: ", mSensorVariant);
         logHexDebugP((uint8_t*)&lSerialNumber, 8);
 
-        if (pTempOffset != 0) {
-            sError = setTemperatureOffset(-pTempOffset);
-            if (sError) {
-                logSensorError(sError, "Error trying to call setTemperatureOffset(): ");
-                return 120;
-            } else
-            logDebugP("TempOffset %.2f successfully set", pTempOffset);
-        }
         return calibrateExtended();
     }
     return 0;

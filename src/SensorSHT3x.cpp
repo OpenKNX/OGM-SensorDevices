@@ -1,6 +1,7 @@
 // #include "IncludeManager.h"
 #ifdef SENSORMODULE
     #include "SensorSHT3x.h"
+    #include "TemperatureCompensation.h"
     #include <Wire.h>
     #include <math.h>
 
@@ -69,16 +70,9 @@ float SensorSHT3x::measureValue(MeasureType iMeasureType)
         case Temperature:
             return mTemp - pTempOffset;
         case Humidity:
-            if (pTempOffset == 0.0f || mHumidity == NO_NUM || mTemp == NO_NUM)
+            if (mHumidity == NO_NUM || mTemp == NO_NUM)
                 return mHumidity;
-            {
-                float tMeas = mTemp;
-                float tReal = mTemp - pTempOffset;
-                float rhCompensated = mHumidity * expf(17.269f * (tMeas / (237.3f + tMeas) - tReal / (237.3f + tReal)));
-                if (rhCompensated < 0.0f) rhCompensated = 0.0f;
-                if (rhCompensated > 100.0f) rhCompensated = 100.0f;
-                return rhCompensated;
-            }
+            return TemperatureCompensation::humidity(mTemp, mHumidity, -pTempOffset);
         default:
             break;
     }
